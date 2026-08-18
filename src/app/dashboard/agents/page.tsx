@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { clsx } from "clsx";
 import { BarChart3, TrendingUp, ShieldAlert, Building2, Send, Loader2, Bot } from "lucide-react";
 import type { AgentContext } from "@/lib/agents/types";
@@ -27,7 +28,8 @@ const QUICK_PROMPTS = [
   "Find opportunities for Arutva in Indian fintech",
 ];
 
-export default function AgentsPage() {
+function AgentsPageInner() {
+  const searchParams = useSearchParams();
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -40,6 +42,7 @@ export default function AgentsPage() {
   const [context, setContext] = useState<AgentContext>({});
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const autoSentRef = useRef(false);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -70,6 +73,17 @@ export default function AgentsPage() {
       setLoading(false);
     }
   }
+
+  // Explainable KPIs: Overview links here with ?q=<question> — send it once
+  // automatically instead of making the user retype it.
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q && !autoSentRef.current) {
+      autoSentRef.current = true;
+      send(q);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   return (
     <div className="mx-auto flex h-[calc(100vh-8rem)] max-w-3xl flex-col">
@@ -143,5 +157,13 @@ export default function AgentsPage() {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function AgentsPage() {
+  return (
+    <Suspense>
+      <AgentsPageInner />
+    </Suspense>
   );
 }

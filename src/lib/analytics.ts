@@ -290,7 +290,15 @@ export async function getMerchantPeriodDeltas(
 }
 
 export async function findMerchantByRef(sb: SupabaseClient, ref: string) {
-  const cleaned = ref.trim();
+  // PostgREST's .or() filter syntax treats "," and "()" as structural
+  // (condition separators / grouping), so a raw user-typed ref could inject
+  // extra filter clauses. Strip anything but the characters real merchant
+  // names/IDs actually use before interpolating.
+  const cleaned = ref
+    .trim()
+    .replace(/[^a-zA-Z0-9 #\-_]/g, "")
+    .slice(0, 100);
+  if (!cleaned) return null;
   const { data, error } = await sb
     .from("merchants")
     .select("id, name, state, category, status, risk_score, onboarded_date, external_id")
@@ -299,6 +307,56 @@ export async function findMerchantByRef(sb: SupabaseClient, ref: string) {
     .maybeSingle();
   if (error) throw error;
   return data ? numifyRow(data) : null;
+}
+
+export async function getMerchantsTotalAvgMonthlyCommission(sb: SupabaseClient, merchantIds: string[]) {
+  if (merchantIds.length === 0) return 0;
+  const { data, error } = await sb.rpc("get_merchants_total_avg_monthly_commission", {
+    p_merchant_ids: merchantIds,
+  });
+  if (error) throw error;
+  return Number(data) || 0;
+}
+
+export async function getReconciliationSummary(sb: SupabaseClient) {
+  const { data, error } = await sb.rpc("get_reconciliation_summary", {});
+  if (error) throw error;
+  return numifyRows(data as { match_status: string; count: number }[]);
+}
+
+export async function getMerchantChurnInputs(sb: SupabaseClient, merchantId?: string) {
+  const { data, error } = await sb.rpc("get_merchant_churn_inputs", { p_merchant_id: merchantId ?? null });
+  if (error) throw error;
+  return numifyRows(
+    data as {
+      merchant_id: string;
+      days_since_last_txn: number;
+      cur_30d_volume: number;
+      prev_30d_volume: number;
+      top_service_share: number;
+    }[]
+  );
+}
+
+export async function getTransactionAmountOutliers(sb: SupabaseClient, days = 30, zThreshold = 3) {
+  const { data, error } = await sb.rpc("get_transaction_amount_outliers", {
+    p_days: days,
+    p_z_threshold: zThreshold,
+  });
+  if (error) throw error;
+  return numifyRows(
+    data as {
+      transaction_id: string;
+      merchant_id: string;
+      name: string;
+      service_code: string;
+      amount: number;
+      mean_amount: number;
+      stddev_amount: number;
+      zscore: number;
+      txn_date: string;
+    }[]
+  );
 }
 
 export function fmtMoney(n: number) {

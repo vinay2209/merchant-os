@@ -62,15 +62,26 @@ export default async function OverviewPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        <KpiCard label="Active merchants" value={(cur?.active_merchants ?? 0).toLocaleString()} sub={`of ${cur?.total_merchants ?? 0} total`} />
+        <KpiCard
+          label="Active merchants"
+          value={(cur?.active_merchants ?? 0).toLocaleString()}
+          sub={`of ${cur?.total_merchants ?? 0} total`}
+          whyQuestion="Why did merchant activity fall this month?"
+        />
         <KpiCard
           label="Transaction volume"
           value={A.fmtMoney(cur?.total_volume ?? 0)}
           sub={volChangePct !== null ? `${volChangePct >= 0 ? "+" : ""}${volChangePct.toFixed(1)}% MoM` : undefined}
+          whyQuestion="Why did merchant activity fall this month?"
         />
-        <KpiCard label="Commission earned" value={A.fmtMoney(cur?.total_commission ?? 0)} />
-        <KpiCard label="Inactive 14d+" value={(cur?.inactive_14d ?? 0).toLocaleString()} />
-        <KpiCard label="Open opportunities" value={(cur?.open_opportunities ?? 0).toLocaleString()} sub={`${cur?.open_risk_alerts ?? 0} open risk alerts`} />
+        <KpiCard label="Commission earned" value={A.fmtMoney(cur?.total_commission ?? 0)} whyQuestion="Which services are growing?" />
+        <KpiCard label="Inactive 14d+" value={(cur?.inactive_14d ?? 0).toLocaleString()} whyQuestion="Which merchants are inactive?" />
+        <KpiCard
+          label="Open opportunities"
+          value={(cur?.open_opportunities ?? 0).toLocaleString()}
+          sub={`${cur?.open_risk_alerts ?? 0} open risk alerts`}
+          whyQuestion="Show cross-sell and reactivation opportunities"
+        />
       </div>
 
       <div className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950">

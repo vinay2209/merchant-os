@@ -47,8 +47,19 @@ export async function runOpportunityEngine(sb: SupabaseClient, orgId: string): P
 
   const rows: OpportunityInsert[] = [];
 
-  for (const [have, missing] of CROSS_SELL_PAIRS) {
-    const candidates = await getServiceGapMerchants(sb, have, missing, 90, 3000);
+  // All of the below are independent reads — fire them concurrently rather
+  // than one round-trip at a time (matters for the Reset Demo Data path,
+  // which needs to stay well inside a serverless function's time budget).
+  const [crossSellResults, reactivation, upsell, credit, partnerResults] = await Promise.all([
+    Promise.all(CROSS_SELL_PAIRS.map(([have, missing]) => getServiceGapMerchants(sb, have, missing, 90, 3000))),
+    getReactivationCandidates(sb, 14, 3000, 100),
+    getUpsellCandidates(sb, 30, 15),
+    getCreditCandidates(sb, 15),
+    Promise.all(PARTNER_SERVICES.map((svc) => getPartnerGapSegments(sb, svc))),
+  ]);
+
+  CROSS_SELL_PAIRS.forEach(([have, missing], i) => {
+    const candidates = crossSellResults[i];
     for (const c of candidates.slice(0, 8)) {
       const rate = COMMISSION_RATE[missing] ?? 0.02;
       rows.push({
@@ -67,9 +78,8 @@ export async function runOpportunityEngine(sb: SupabaseClient, orgId: string): P
         merchant_count: null,
       });
     }
-  }
+  });
 
-  const reactivation = await getReactivationCandidates(sb, 14, 3000, 100);
   for (const c of reactivation.slice(0, 40)) {
     rows.push({
       org_id: orgId,
@@ -86,7 +96,6 @@ export async function runOpportunityEngine(sb: SupabaseClient, orgId: string): P
     });
   }
 
-  const upsell = await getUpsellCandidates(sb, 30, 15);
   for (const c of upsell) {
     rows.push({
       org_id: orgId,
@@ -103,7 +112,6 @@ export async function runOpportunityEngine(sb: SupabaseClient, orgId: string): P
     });
   }
 
-  const credit = await getCreditCandidates(sb, 15);
   for (const c of credit) {
     rows.push({
       org_id: orgId,
@@ -120,8 +128,8 @@ export async function runOpportunityEngine(sb: SupabaseClient, orgId: string): P
     });
   }
 
-  for (const svc of PARTNER_SERVICES) {
-    const segments = await getPartnerGapSegments(sb, svc);
+  PARTNER_SERVICES.forEach((svc, i) => {
+    const segments = partnerResults[i];
     for (const seg of segments.slice(0, 2)) {
       rows.push({
         org_id: orgId,
@@ -137,7 +145,7 @@ export async function runOpportunityEngine(sb: SupabaseClient, orgId: string): P
         merchant_count: seg.eligible_merchants,
       });
     }
-  }
+  });
 
   if (rows.length === 0) return 0;
   const { error } = await sb.from("opportunities").insert(rows);

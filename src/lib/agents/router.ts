@@ -32,6 +32,20 @@ export async function routeMessage(
 ): Promise<AgentResult> {
   const lower = message.toLowerCase();
 
+  // Small talk / greetings — answer briefly and redirect, rather than
+  // dumping a full data snapshot for "hi" or "how are you".
+  if (
+    /^\s*(hi|hey|hello|yo|sup|hola|hii+|good (morning|afternoon|evening))\b/i.test(lower) ||
+    /how('?s| is|are) (it going|you|things)|what'?s up|\bthanks?\b|thank you/i.test(lower)
+  ) {
+    return {
+      agent: "analyst",
+      reply:
+        "I'm a set of data agents, not a general chatbot — I don't do small talk, but I'm ready for a real question about your merchant network. Try: \"Why did merchant activity fall this month?\", \"Show me the top 20 merchants to contact\", or \"Any risk alerts?\"",
+      context: ctx,
+    };
+  }
+
   if (/\barutva\b|business development|bd opportunit|fintech compan/i.test(message)) {
     return bd.bdResearch(message, ctx);
   }

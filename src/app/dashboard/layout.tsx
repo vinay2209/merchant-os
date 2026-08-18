@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/Sidebar";
+import { MobileNav } from "@/components/MobileNav";
 import { logout } from "@/app/auth/actions";
 
 export default async function DashboardLayout({
@@ -38,10 +39,17 @@ export default async function DashboardLayout({
       </aside>
 
       <div className="flex flex-1 flex-col">
+        <div className="flex items-center justify-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300">
+          <span className="rounded-full bg-amber-200 px-2 py-0.5 font-medium dark:bg-amber-900">Demo Mode</span>
+          This environment uses synthetic data and simulated payment events — no real merchant, transaction, or Pay1 data.
+        </div>
         <header className="flex items-center justify-between border-b border-neutral-200 px-6 py-3 dark:border-neutral-800">
-          <div className="sm:hidden text-lg font-semibold">MerchantOS</div>
+          <div className="flex items-center gap-2 sm:hidden">
+            <MobileNav orgName={orgName} />
+            <span className="text-lg font-semibold">MerchantOS</span>
+          </div>
           <div className="ml-auto flex items-center gap-4">
-            <span className="text-sm text-neutral-500">
+            <span className="hidden text-sm text-neutral-500 sm:inline">
               {profile?.full_name || user.email}
             </span>
             <form action={logout}>

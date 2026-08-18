@@ -4,9 +4,12 @@ import {
   getFailureSpikeCandidates,
   getVolumeSpikeCandidates,
   getSuspiciousFailureOnly,
+  getTransactionAmountOutliers,
+  getMerchantChurnInputs,
   fmtMoney,
 } from "@/lib/analytics";
 import { serviceLabel } from "@/lib/services";
+import { computeChurnScore } from "@/lib/churn";
 
 type RiskInsert = {
   org_id: string;
@@ -24,7 +27,17 @@ export async function runRiskEngine(sb: SupabaseClient, orgId: string): Promise<
 
   const rows: RiskInsert[] = [];
 
-  const drops = await getVolumeDropCandidates(sb);
+  // These five queries are independent reads — run them concurrently rather
+  // than one round-trip at a time (matters for the Reset Demo Data path,
+  // which needs to stay well inside a serverless function's time budget).
+  const [drops, failures, spikes, suspicious, outliers] = await Promise.all([
+    getVolumeDropCandidates(sb),
+    getFailureSpikeCandidates(sb),
+    getVolumeSpikeCandidates(sb),
+    getSuspiciousFailureOnly(sb),
+    getTransactionAmountOutliers(sb, 30, 3),
+  ]);
+
   for (const d of drops.slice(0, 30)) {
     rows.push({
       org_id: orgId,
@@ -37,7 +50,6 @@ export async function runRiskEngine(sb: SupabaseClient, orgId: string): Promise<
     });
   }
 
-  const failures = await getFailureSpikeCandidates(sb);
   for (const f of failures.slice(0, 30)) {
     rows.push({
       org_id: orgId,
@@ -48,7 +60,6 @@ export async function runRiskEngine(sb: SupabaseClient, orgId: string): Promise<
     });
   }
 
-  const spikes = await getVolumeSpikeCandidates(sb);
   for (const s of spikes.slice(0, 30)) {
     rows.push({
       org_id: orgId,
@@ -61,7 +72,6 @@ export async function runRiskEngine(sb: SupabaseClient, orgId: string): Promise<
     });
   }
 
-  const suspicious = await getSuspiciousFailureOnly(sb);
   for (const sp of suspicious.slice(0, 30)) {
     rows.push({
       org_id: orgId,
@@ -72,8 +82,47 @@ export async function runRiskEngine(sb: SupabaseClient, orgId: string): Promise<
     });
   }
 
-  if (rows.length === 0) return 0;
-  const { error } = await sb.from("risk_alerts").insert(rows);
-  if (error) throw error;
+  // Statistical outliers — a per-transaction z-score check, distinct from
+  // the aggregate daily-volume-spike rule above (that one looks at a
+  // merchant+service's daily total; this looks at single transaction sizes).
+  for (const o of outliers.slice(0, 20)) {
+    rows.push({
+      org_id: orgId,
+      merchant_id: o.merchant_id,
+      alert_type: "suspicious_pattern",
+      severity: Math.abs(o.zscore) > 5 ? "high" : "medium",
+      description: `${o.name}'s ${serviceLabel(o.service_code)} transaction of ${fmtMoney(o.amount)} on ${o.txn_date} is a statistical outlier (z-score ${o.zscore}, vs. a typical ${fmtMoney(o.mean_amount)} ± ${fmtMoney(o.stddev_amount)}).`,
+    });
+  }
+
+  if (rows.length > 0) {
+    const { error } = await sb.from("risk_alerts").insert(rows);
+    if (error) throw error;
+  }
+
+  await rescoreChurnRisk(sb);
+
   return rows.length;
+}
+
+// Recomputes the deterministic churn/risk score (src/lib/churn.ts) for every
+// merchant in the org and persists it to merchants.risk_score, so it stays
+// fresh alongside the rest of the Risk Engine's output.
+export async function rescoreChurnRisk(sb: SupabaseClient): Promise<void> {
+  const inputs = await getMerchantChurnInputs(sb);
+  const CHUNK = 20; // avoid opening hundreds of concurrent connections against the free-tier pooler
+  for (let i = 0; i < inputs.length; i += CHUNK) {
+    const chunk = inputs.slice(i, i + CHUNK);
+    await Promise.all(
+      chunk.map((m) => {
+        const { score } = computeChurnScore({
+          daysSinceLastTxn: m.days_since_last_txn,
+          cur30dVolume: m.cur_30d_volume,
+          prev30dVolume: m.prev_30d_volume,
+          topServiceShare: m.top_service_share,
+        });
+        return sb.from("merchants").update({ risk_score: score }).eq("id", m.merchant_id);
+      })
+    );
+  }
 }

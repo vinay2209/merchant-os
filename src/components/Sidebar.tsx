@@ -13,6 +13,9 @@ import {
   Building2,
   Upload,
   Settings,
+  ReceiptText,
+  Radar,
+  Code2,
 } from "lucide-react";
 
 const LINKS = [
@@ -21,13 +24,16 @@ const LINKS = [
   { href: "/dashboard/merchants", label: "Merchants", icon: Store },
   { href: "/dashboard/opportunities", label: "Opportunities", icon: Sparkles },
   { href: "/dashboard/risk", label: "Risk Alerts", icon: ShieldAlert },
+  { href: "/dashboard/reconciliation", label: "Reconciliation", icon: ReceiptText },
   { href: "/dashboard/campaigns", label: "Campaigns", icon: Megaphone },
+  { href: "/dashboard/radar", label: "Opportunity Radar", icon: Radar },
   { href: "/dashboard/bd", label: "BD Explorer", icon: Building2 },
+  { href: "/dashboard/developer", label: "Developer", icon: Code2 },
   { href: "/dashboard/import", label: "Import Data", icon: Upload },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
-export function Sidebar() {
+export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
@@ -39,6 +45,7 @@ export function Sidebar() {
           <Link
             key={href}
             href={href}
+            onClick={onNavigate}
             className={clsx(
               "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
               active

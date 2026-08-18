@@ -21,6 +21,7 @@ export type Transaction = {
   commission: number;
   status: "success" | "failed";
   txn_date: string;
+  idempotency_key: string | null;
   created_at: string;
 };
 
@@ -53,6 +54,8 @@ export type RiskAlert = {
   created_at: string;
 };
 
+export type CampaignStatus = "draft" | "scheduled" | "sent" | "converted";
+
 export type Campaign = {
   id: string;
   org_id: string;
@@ -61,7 +64,11 @@ export type Campaign = {
   channel: "sms" | "whatsapp" | "email" | "call";
   message: string;
   target_merchant_ids: string[];
-  status: "draft" | "active" | "completed";
+  status: CampaignStatus;
+  sent_count: number | null;
+  engaged_count: number | null;
+  reactivated_count: number | null;
+  estimated_value: number | null;
   created_at: string;
 };
 
@@ -70,4 +77,57 @@ export type ChatMessage = {
   content: string;
   agent?: "analyst" | "growth" | "risk" | "bd";
   data?: unknown;
+};
+
+export type MatchStatus =
+  | "matched"
+  | "amount_mismatch"
+  | "status_mismatch"
+  | "missing_provider"
+  | "missing_internal"
+  | "pending"
+  | "duplicate"
+  | "late_settlement";
+
+export type ReconciliationResult = {
+  id: string;
+  org_id: string;
+  merchant_id: string | null;
+  transaction_id: string | null;
+  settlement_id: string | null;
+  match_status: MatchStatus;
+  internal_amount: number | null;
+  provider_amount: number | null;
+  difference: number | null;
+  internal_status: string | null;
+  provider_status: string | null;
+  explanation: string;
+  recommended_action: string;
+  status: "open" | "investigating" | "resolved";
+  created_at: string;
+};
+
+export type ProviderSettlement = {
+  id: string;
+  org_id: string;
+  provider_transaction_id: string;
+  merchant_id: string | null;
+  transaction_id: string | null;
+  amount: number;
+  fee: number;
+  net_amount: number;
+  settlement_date: string;
+  settlement_status: "settled" | "pending" | "failed";
+  provider_reference: string | null;
+  created_at: string;
+};
+
+export type WebhookEvent = {
+  id: string;
+  org_id: string;
+  transaction_id: string | null;
+  event_type: "payment_initiated" | "provider_pending" | "payment_success" | "payment_failed" | "reconciliation_matched";
+  payload: Record<string, unknown>;
+  processing_status: "received" | "processed" | "failed";
+  created_at: string;
 };

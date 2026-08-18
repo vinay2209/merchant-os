@@ -4,21 +4,25 @@ import { StatusSelect } from "@/components/StatusSelect";
 import { StatusBadge } from "@/components/StatusBadge";
 import { updateRiskAlertStatus } from "./actions";
 
+const ALERT_TYPES = ["volume_spike", "volume_drop", "failure_spike", "suspicious_pattern"];
+
 export default async function RiskPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; alert_type?: string }>;
 }) {
-  const { status } = await searchParams;
+  const { status, alert_type } = await searchParams;
   const supabase = await createClient();
 
-  const { data: alerts } = await supabase
+  let query = supabase
     .from("risk_alerts")
     .select("*, merchants(name, state)")
     .eq("status", status || "open")
     .order("severity", { ascending: false })
     .order("detected_at", { ascending: false })
     .limit(200);
+  if (alert_type) query = query.eq("alert_type", alert_type);
+  const { data: alerts } = await query;
 
   return (
     <div>
@@ -35,11 +39,11 @@ export default async function RiskPage({
         </Link>
       </div>
 
-      <div className="mt-4 flex gap-1.5">
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         {["open", "investigating", "resolved"].map((s) => (
           <Link
             key={s}
-            href={`/dashboard/risk?status=${s}`}
+            href={`/dashboard/risk?status=${s}${alert_type ? `&alert_type=${alert_type}` : ""}`}
             className={`rounded-full border px-3 py-1.5 text-xs capitalize ${
               (status || "open") === s ? "border-brand bg-brand/10 text-brand" : "border-neutral-300 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400"
             }`}
@@ -47,6 +51,23 @@ export default async function RiskPage({
             {s}
           </Link>
         ))}
+        <span className="mx-1 text-neutral-300 dark:text-neutral-700">|</span>
+        {ALERT_TYPES.map((t) => (
+          <Link
+            key={t}
+            href={`/dashboard/risk?alert_type=${t}${status ? `&status=${status}` : ""}`}
+            className={`rounded-full border px-3 py-1.5 text-xs capitalize ${
+              alert_type === t ? "border-brand bg-brand/10 text-brand" : "border-neutral-300 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400"
+            }`}
+          >
+            {t.replace(/_/g, " ")}
+          </Link>
+        ))}
+        {alert_type && (
+          <Link href={`/dashboard/risk${status ? `?status=${status}` : ""}`} className="rounded-full border border-neutral-300 px-3 py-1.5 text-xs text-neutral-500 dark:border-neutral-700">
+            Clear type
+          </Link>
+        )}
       </div>
 
       <div className="mt-4 space-y-3">
