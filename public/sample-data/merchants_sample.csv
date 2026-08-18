@@ -1,0 +1,201 @@
+external_id,name,category,state,city,status,onboarded_date
+MID-1301,Merchant #1301,Medical Store,Maharashtra,Kolhapur,active,2025-09-14
+MID-1302,Merchant #1302,Kirana Store,Rajasthan,Jodhpur,active,2026-03-24
+MID-1303,Merchant #1303,CSC (Common Service Center),Maharashtra,Nashik,active,2025-04-24
+MID-1304,Merchant #1304,Mobile Recharge Outlet,Assam,Silchar,active,2026-04-13
+MID-1305,Merchant #1305,Mobile Recharge Outlet,Rajasthan,Kota,active,2025-07-27
+MID-1306,Merchant #1306,General Store,Gujarat,Rajkot,active,2026-03-12
+MID-1307,Merchant #1307,Stationery Shop,West Bengal,Durgapur,active,2024-11-11
+MID-1308,Merchant #1308,Travel Agency,West Bengal,Durgapur,active,2024-11-23
+MID-1309,Merchant #1309,General Store,Karnataka,Mysore,active,2024-11-16
+MID-1310,Merchant #1310,Cyber Cafe,Maharashtra,Nagpur,active,2025-11-07
+MID-1311,Merchant #1311,Travel Agency,Karnataka,Hubli,active,2024-09-19
+MID-1312,Merchant #1312,Mobile Shop,Rajasthan,Jodhpur,active,2025-05-13
+MID-1313,Merchant #1313,CSC (Common Service Center),Madhya Pradesh,Gwalior,active,2024-09-12
+MID-1314,Merchant #1314,Electronics Store,Uttar Pradesh,Agra,active,2025-03-25
+MID-1315,Merchant #1315,Electronics Store,Bihar,Patna,active,2025-11-18
+MID-1316,Merchant #1316,General Store,Gujarat,Surat,active,2024-12-06
+MID-1317,Merchant #1317,Stationery Shop,Madhya Pradesh,Indore,active,2025-05-21
+MID-1318,Merchant #1318,Travel Agency,Maharashtra,Nashik,active,2025-05-04
+MID-1319,Merchant #1319,CSC (Common Service Center),West Bengal,Durgapur,active,2025-08-10
+MID-1320,Merchant #1320,Travel Agency,Madhya Pradesh,Gwalior,active,2026-06-18
+MID-1321,Merchant #1321,Electronics Store,Delhi,New Delhi,active,2025-11-25
+MID-1322,Merchant #1322,CSC (Common Service Center),Madhya Pradesh,Gwalior,inactive,2025-07-06
+MID-1323,Merchant #1323,Cyber Cafe,Uttar Pradesh,Kanpur,active,2025-08-09
+MID-1324,Merchant #1324,Electronics Store,Gujarat,Anand,active,2025-08-07
+MID-1325,Merchant #1325,Mobile Recharge Outlet,Maharashtra,Pune,active,2026-03-24
+MID-1326,Merchant #1326,Medical Store,Rajasthan,Udaipur,active,2025-04-17
+MID-1327,Merchant #1327,Mobile Shop,Telangana,Karimnagar,active,2025-06-13
+MID-1328,Merchant #1328,Mobile Recharge Outlet,Gujarat,Rajkot,active,2025-06-27
+MID-1329,Merchant #1329,Stationery Shop,Bihar,Bhagalpur,active,2026-06-10
+MID-1330,Merchant #1330,CSC (Common Service Center),Haryana,Gurugram,active,2025-07-12
+MID-1331,Merchant #1331,Kirana Store,Delhi,Rohini,active,2026-01-08
+MID-1332,Merchant #1332,Medical Store,Maharashtra,Kolhapur,active,2026-03-01
+MID-1333,Merchant #1333,Medical Store,Maharashtra,Nashik,active,2025-06-27
+MID-1334,Merchant #1334,Stationery Shop,Jharkhand,Jamshedpur,active,2026-02-20
+MID-1335,Merchant #1335,Mobile Shop,Delhi,Dwarka,active,2026-01-26
+MID-1336,Merchant #1336,General Store,Maharashtra,Nagpur,active,2024-10-05
+MID-1337,Merchant #1337,Medical Store,Gujarat,Surat,active,2026-04-29
+MID-1338,Merchant #1338,Kirana Store,Maharashtra,Pune,active,2025-02-08
+MID-1339,Merchant #1339,Travel Agency,Bihar,Bhagalpur,active,2025-11-20
+MID-1340,Merchant #1340,Mobile Recharge Outlet,Tamil Nadu,Salem,active,2025-11-14
+MID-1341,Merchant #1341,Medical Store,Maharashtra,Nashik,active,2025-07-05
+MID-1342,Merchant #1342,Kirana Store,Madhya Pradesh,Jabalpur,active,2025-05-05
+MID-1343,Merchant #1343,Electronics Store,Uttar Pradesh,Kanpur,active,2026-03-16
+MID-1344,Merchant #1344,Electronics Store,Bihar,Patna,active,2025-12-07
+MID-1345,Merchant #1345,General Store,Rajasthan,Udaipur,active,2025-01-04
+MID-1346,Merchant #1346,Mobile Recharge Outlet,Uttar Pradesh,Gorakhpur,active,2025-09-16
+MID-1347,Merchant #1347,Medical Store,Rajasthan,Jaipur,active,2025-12-26
+MID-1348,Merchant #1348,General Store,Bihar,Bhagalpur,active,2026-06-05
+MID-1349,Merchant #1349,Travel Agency,Uttar Pradesh,Varanasi,active,2025-08-19
+MID-1350,Merchant #1350,Stationery Shop,Maharashtra,Nagpur,active,2025-09-21
+MID-1351,Merchant #1351,Kirana Store,Madhya Pradesh,Bhopal,inactive,2024-10-22
+MID-1352,Merchant #1352,Stationery Shop,West Bengal,Asansol,active,2025-02-08
+MID-1353,Merchant #1353,Stationery Shop,Gujarat,Rajkot,active,2025-05-26
+MID-1354,Merchant #1354,Medical Store,Maharashtra,Kolhapur,active,2025-11-29
+MID-1355,Merchant #1355,Electronics Store,Jharkhand,Jamshedpur,active,2026-05-01
+MID-1356,Merchant #1356,Electronics Store,Madhya Pradesh,Indore,inactive,2025-02-27
+MID-1357,Merchant #1357,Travel Agency,Gujarat,Bhavnagar,active,2024-11-20
+MID-1358,Merchant #1358,Medical Store,Bihar,Patna,active,2024-12-03
+MID-1359,Merchant #1359,Cyber Cafe,Telangana,Warangal,active,2025-04-07
+MID-1360,Merchant #1360,Mobile Shop,Gujarat,Vadodara,active,2025-11-12
+MID-1361,Merchant #1361,Mobile Recharge Outlet,Rajasthan,Jaipur,active,2026-03-24
+MID-1362,Merchant #1362,General Store,Odisha,Bhubaneswar,active,2024-12-30
+MID-1363,Merchant #1363,Kirana Store,Maharashtra,Kolhapur,active,2026-03-16
+MID-1364,Merchant #1364,Cyber Cafe,Maharashtra,Nashik,active,2025-11-11
+MID-1365,Merchant #1365,Electronics Store,Uttar Pradesh,Agra,active,2025-04-13
+MID-1366,Merchant #1366,Stationery Shop,Maharashtra,Kolhapur,active,2025-09-18
+MID-1367,Merchant #1367,Cyber Cafe,Gujarat,Bhavnagar,active,2025-12-22
+MID-1368,Merchant #1368,Mobile Recharge Outlet,Kerala,Kollam,active,2025-07-08
+MID-1369,Merchant #1369,Kirana Store,Karnataka,Mysore,active,2026-04-18
+MID-1370,Merchant #1370,Cyber Cafe,Telangana,Nizamabad,active,2024-11-08
+MID-1371,Merchant #1371,CSC (Common Service Center),Tamil Nadu,Trichy,active,2026-01-22
+MID-1372,Merchant #1372,Mobile Shop,Tamil Nadu,Salem,active,2024-10-18
+MID-1373,Merchant #1373,Cyber Cafe,Madhya Pradesh,Indore,active,2025-04-02
+MID-1374,Merchant #1374,Mobile Recharge Outlet,Maharashtra,Pune,active,2025-04-02
+MID-1375,Merchant #1375,Cyber Cafe,Kerala,Thrissur,active,2025-06-11
+MID-1376,Merchant #1376,Kirana Store,Uttar Pradesh,Gorakhpur,active,2026-01-14
+MID-1377,Merchant #1377,Cyber Cafe,Rajasthan,Jaipur,active,2026-04-09
+MID-1378,Merchant #1378,CSC (Common Service Center),Karnataka,Mysore,active,2026-02-27
+MID-1379,Merchant #1379,Mobile Recharge Outlet,West Bengal,Asansol,active,2025-03-05
+MID-1380,Merchant #1380,Travel Agency,Maharashtra,Nashik,active,2026-06-13
+MID-1381,Merchant #1381,Travel Agency,Karnataka,Mysore,active,2024-09-06
+MID-1382,Merchant #1382,CSC (Common Service Center),Uttar Pradesh,Varanasi,active,2026-01-27
+MID-1383,Merchant #1383,CSC (Common Service Center),Gujarat,Rajkot,active,2025-11-28
+MID-1384,Merchant #1384,Mobile Recharge Outlet,Assam,Guwahati,active,2026-07-15
+MID-1385,Merchant #1385,General Store,Rajasthan,Jodhpur,active,2026-02-27
+MID-1386,Merchant #1386,Electronics Store,Haryana,Faridabad,active,2025-10-16
+MID-1387,Merchant #1387,Kirana Store,Rajasthan,Jodhpur,active,2025-01-10
+MID-1388,Merchant #1388,CSC (Common Service Center),Uttar Pradesh,Varanasi,active,2025-03-03
+MID-1389,Merchant #1389,Cyber Cafe,Bihar,Patna,active,2025-03-18
+MID-1390,Merchant #1390,CSC (Common Service Center),Uttar Pradesh,Kanpur,active,2026-03-06
+MID-1391,Merchant #1391,General Store,Uttar Pradesh,Meerut,active,2026-07-15
+MID-1392,Merchant #1392,CSC (Common Service Center),Assam,Silchar,active,2026-05-03
+MID-1393,Merchant #1393,Kirana Store,Bihar,Gaya,active,2025-10-19
+MID-1394,Merchant #1394,Mobile Recharge Outlet,Gujarat,Surat,active,2025-04-11
+MID-1395,Merchant #1395,Travel Agency,Tamil Nadu,Coimbatore,active,2025-07-24
+MID-1396,Merchant #1396,CSC (Common Service Center),Bihar,Gaya,active,2025-02-08
+MID-1397,Merchant #1397,Stationery Shop,Karnataka,Belgaum,active,2024-11-05
+MID-1398,Merchant #1398,Medical Store,Karnataka,Mangalore,active,2025-12-25
+MID-1399,Merchant #1399,Medical Store,West Bengal,Durgapur,active,2026-02-04
+MID-1400,Merchant #1400,Stationery Shop,Punjab,Ludhiana,active,2025-04-28
+MID-1401,Merchant #1401,CSC (Common Service Center),Gujarat,Bhavnagar,active,2025-09-15
+MID-1402,Merchant #1402,Mobile Recharge Outlet,Karnataka,Hubli,active,2024-10-11
+MID-1403,Merchant #1403,CSC (Common Service Center),Madhya Pradesh,Bhopal,active,2025-06-25
+MID-1404,Merchant #1404,Mobile Shop,Rajasthan,Jodhpur,active,2025-02-04
+MID-1405,Merchant #1405,General Store,Telangana,Nizamabad,active,2025-11-06
+MID-1406,Merchant #1406,Medical Store,West Bengal,Howrah,active,2025-01-23
+MID-1407,Merchant #1407,General Store,Maharashtra,Nagpur,active,2025-04-28
+MID-1408,Merchant #1408,Electronics Store,Gujarat,Rajkot,active,2026-04-06
+MID-1409,Merchant #1409,CSC (Common Service Center),Jharkhand,Ranchi,active,2026-06-08
+MID-1410,Merchant #1410,CSC (Common Service Center),Uttar Pradesh,Gorakhpur,active,2024-09-04
+MID-1411,Merchant #1411,General Store,Assam,Guwahati,active,2024-12-02
+MID-1412,Merchant #1412,Travel Agency,Odisha,Bhubaneswar,active,2024-10-15
+MID-1413,Merchant #1413,Kirana Store,Tamil Nadu,Trichy,active,2025-09-28
+MID-1414,Merchant #1414,CSC (Common Service Center),Haryana,Faridabad,active,2024-12-05
+MID-1415,Merchant #1415,Stationery Shop,Madhya Pradesh,Bhopal,active,2026-03-13
+MID-1416,Merchant #1416,Electronics Store,Uttar Pradesh,Agra,active,2024-09-11
+MID-1417,Merchant #1417,Travel Agency,Bihar,Patna,active,2026-01-16
+MID-1418,Merchant #1418,Medical Store,Assam,Silchar,active,2025-03-20
+MID-1419,Merchant #1419,General Store,Madhya Pradesh,Gwalior,active,2025-07-23
+MID-1420,Merchant #1420,Kirana Store,Maharashtra,Kolhapur,active,2025-11-11
+MID-1421,Merchant #1421,Medical Store,Maharashtra,Nagpur,active,2026-05-01
+MID-1422,Merchant #1422,General Store,Gujarat,Surat,active,2026-02-10
+MID-1423,Merchant #1423,Mobile Recharge Outlet,Jharkhand,Jamshedpur,active,2025-07-06
+MID-1424,Merchant #1424,Medical Store,Bihar,Bhagalpur,active,2025-01-24
+MID-1425,Merchant #1425,General Store,Maharashtra,Pune,active,2025-04-29
+MID-1426,Merchant #1426,Mobile Shop,Madhya Pradesh,Bhopal,active,2026-01-28
+MID-1427,Merchant #1427,Medical Store,Tamil Nadu,Salem,active,2025-07-28
+MID-1428,Merchant #1428,Mobile Shop,Punjab,Amritsar,active,2026-03-20
+MID-1429,Merchant #1429,CSC (Common Service Center),Maharashtra,Pune,active,2024-11-13
+MID-1430,Merchant #1430,Mobile Shop,Gujarat,Anand,active,2025-04-11
+MID-1431,Merchant #1431,Medical Store,Uttar Pradesh,Meerut,active,2025-09-26
+MID-1432,Merchant #1432,General Store,Rajasthan,Kota,active,2025-05-18
+MID-1433,Merchant #1433,Medical Store,Bihar,Muzaffarpur,active,2025-08-27
+MID-1434,Merchant #1434,General Store,Uttar Pradesh,Kanpur,active,2024-10-14
+MID-1435,Merchant #1435,CSC (Common Service Center),Telangana,Warangal,active,2024-09-30
+MID-1436,Merchant #1436,Cyber Cafe,Gujarat,Bhavnagar,active,2025-01-23
+MID-1437,Merchant #1437,Mobile Shop,Maharashtra,Nagpur,active,2025-09-10
+MID-1438,Merchant #1438,Kirana Store,Madhya Pradesh,Gwalior,active,2025-06-18
+MID-1439,Merchant #1439,General Store,Tamil Nadu,Trichy,inactive,2026-01-27
+MID-1440,Merchant #1440,Mobile Shop,Gujarat,Rajkot,active,2025-09-28
+MID-1441,Merchant #1441,Stationery Shop,Bihar,Muzaffarpur,active,2025-04-01
+MID-1442,Merchant #1442,Kirana Store,West Bengal,Asansol,active,2025-06-28
+MID-1443,Merchant #1443,Electronics Store,Karnataka,Belgaum,active,2025-11-12
+MID-1444,Merchant #1444,Mobile Shop,Tamil Nadu,Coimbatore,active,2026-04-15
+MID-1445,Merchant #1445,Travel Agency,Gujarat,Anand,active,2025-07-20
+MID-1446,Merchant #1446,Medical Store,Maharashtra,Pune,active,2025-11-12
+MID-1447,Merchant #1447,Mobile Recharge Outlet,Tamil Nadu,Salem,active,2025-06-15
+MID-1448,Merchant #1448,Cyber Cafe,Bihar,Gaya,active,2026-02-13
+MID-1449,Merchant #1449,Mobile Recharge Outlet,Maharashtra,Kolhapur,active,2025-12-29
+MID-1450,Merchant #1450,Electronics Store,Gujarat,Vadodara,active,2024-10-09
+MID-1451,Merchant #1451,CSC (Common Service Center),Haryana,Gurugram,active,2026-03-07
+MID-1452,Merchant #1452,Cyber Cafe,Maharashtra,Kolhapur,active,2024-09-11
+MID-1453,Merchant #1453,General Store,Madhya Pradesh,Indore,active,2025-05-17
+MID-1454,Merchant #1454,Kirana Store,Uttar Pradesh,Meerut,active,2026-02-05
+MID-1455,Merchant #1455,Electronics Store,Jharkhand,Jamshedpur,active,2024-12-02
+MID-1456,Merchant #1456,Mobile Shop,Rajasthan,Kota,active,2025-11-22
+MID-1457,Merchant #1457,Medical Store,Gujarat,Surat,active,2024-09-12
+MID-1458,Merchant #1458,General Store,Maharashtra,Nagpur,active,2024-10-16
+MID-1459,Merchant #1459,Travel Agency,Maharashtra,Nagpur,active,2024-12-01
+MID-1460,Merchant #1460,Kirana Store,Karnataka,Mysore,active,2026-02-05
+MID-1461,Merchant #1461,Electronics Store,West Bengal,Howrah,active,2026-01-30
+MID-1462,Merchant #1462,Stationery Shop,Uttar Pradesh,Agra,active,2026-04-17
+MID-1463,Merchant #1463,Stationery Shop,Tamil Nadu,Trichy,active,2025-08-12
+MID-1464,Merchant #1464,CSC (Common Service Center),Karnataka,Hubli,active,2024-12-09
+MID-1465,Merchant #1465,Electronics Store,Gujarat,Surat,active,2025-10-08
+MID-1466,Merchant #1466,Mobile Recharge Outlet,Uttar Pradesh,Kanpur,active,2025-11-23
+MID-1467,Merchant #1467,Travel Agency,Madhya Pradesh,Bhopal,active,2024-12-08
+MID-1468,Merchant #1468,Medical Store,Telangana,Warangal,active,2025-01-14
+MID-1469,Merchant #1469,CSC (Common Service Center),Haryana,Panipat,active,2026-04-29
+MID-1470,Merchant #1470,CSC (Common Service Center),Tamil Nadu,Salem,active,2026-01-23
+MID-1471,Merchant #1471,Stationery Shop,Uttar Pradesh,Meerut,active,2025-11-18
+MID-1472,Merchant #1472,Medical Store,Gujarat,Rajkot,active,2024-10-01
+MID-1473,Merchant #1473,Cyber Cafe,Gujarat,Bhavnagar,active,2025-03-23
+MID-1474,Merchant #1474,Kirana Store,Gujarat,Rajkot,active,2025-05-08
+MID-1475,Merchant #1475,Mobile Shop,Uttar Pradesh,Agra,active,2025-03-24
+MID-1476,Merchant #1476,Mobile Recharge Outlet,Madhya Pradesh,Gwalior,active,2025-11-09
+MID-1477,Merchant #1477,Medical Store,Uttar Pradesh,Kanpur,active,2026-05-31
+MID-1478,Merchant #1478,Electronics Store,Karnataka,Mangalore,active,2026-02-12
+MID-1479,Merchant #1479,Stationery Shop,Kerala,Kochi,active,2025-06-19
+MID-1480,Merchant #1480,General Store,Kerala,Kochi,active,2025-01-26
+MID-1481,Merchant #1481,Mobile Shop,Gujarat,Anand,active,2025-10-21
+MID-1482,Merchant #1482,Cyber Cafe,West Bengal,Durgapur,active,2024-10-21
+MID-1483,Merchant #1483,Kirana Store,Maharashtra,Nashik,active,2025-12-29
+MID-1484,Merchant #1484,Cyber Cafe,Madhya Pradesh,Indore,active,2025-02-18
+MID-1485,Merchant #1485,Stationery Shop,Karnataka,Belgaum,active,2026-04-27
+MID-1486,Merchant #1486,Kirana Store,Tamil Nadu,Salem,active,2025-07-26
+MID-1487,Merchant #1487,CSC (Common Service Center),West Bengal,Durgapur,active,2024-09-08
+MID-1488,Merchant #1488,Electronics Store,Odisha,Cuttack,active,2025-10-14
+MID-1489,Merchant #1489,Travel Agency,West Bengal,Durgapur,active,2026-04-27
+MID-1490,Merchant #1490,Stationery Shop,Maharashtra,Aurangabad,active,2026-06-20
+MID-1491,Merchant #1491,General Store,West Bengal,Durgapur,active,2026-03-22
+MID-1492,Merchant #1492,Electronics Store,Punjab,Ludhiana,active,2026-03-24
+MID-1493,Merchant #1493,Mobile Recharge Outlet,Maharashtra,Aurangabad,active,2026-06-04
+MID-1494,Merchant #1494,Mobile Recharge Outlet,West Bengal,Howrah,active,2025-07-29
+MID-1495,Merchant #1495,Travel Agency,Gujarat,Anand,active,2025-04-06
+MID-1496,Merchant #1496,Stationery Shop,Maharashtra,Kolhapur,active,2024-10-01
+MID-1497,Merchant #1497,Medical Store,Maharashtra,Kolhapur,active,2024-10-28
+MID-1498,Merchant #1498,Stationery Shop,Uttar Pradesh,Varanasi,active,2025-11-15
+MID-1499,Merchant #1499,Cyber Cafe,Haryana,Faridabad,active,2025-08-29
+MID-1500,Merchant #1500,Cyber Cafe,Delhi,Dwarka,active,2025-08-26

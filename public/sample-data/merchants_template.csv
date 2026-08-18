@@ -1,0 +1,3 @@
+external_id,name,category,state,city,status,onboarded_date
+MID-0001,Merchant #0001,Kirana Store,Maharashtra,Pune,active,2025-06-01
+MID-0002,Merchant #0002,CSC (Common Service Center),Gujarat,Surat,active,2025-03-15

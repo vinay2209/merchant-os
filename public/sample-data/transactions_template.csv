@@ -1,0 +1,4 @@
+merchant_external_id,service_code,amount,commission,status,txn_date
+MID-0001,DMT,1200,7,success,2026-08-01
+MID-0001,UTILITY_BILL,450,5,success,2026-08-02
+MID-0002,AEPS,900,4,failed,2026-08-02
