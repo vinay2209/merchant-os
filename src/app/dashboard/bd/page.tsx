@@ -11,9 +11,9 @@ export default function BdExplorerPage() {
       <p className="mt-1 max-w-3xl text-sm text-neutral-500">
         The Business Development Agent&apos;s research base: a curated set of well-known Indian fintech /
         retail-tech players, mapped to where an agentic-analytics layer like this platform could plug in.
-        This is illustrative portfolio research over a static dataset — not live web scraping — and the
-        Problem/Gap columns are simplified, directional industry patterns, not verified claims about any
-        company&apos;s internal systems.
+        This is illustrative research over a static dataset — not live web scraping — and the Problem/Gap
+        columns are simplified, directional industry patterns, not verified claims about any company&apos;s
+        internal systems.
       </p>
 
       <div className="mt-6 space-y-4">
@@ -37,7 +37,7 @@ export default function BdExplorerPage() {
                 <dd className="mt-0.5 text-neutral-700 dark:text-neutral-300">{o.gap}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-neutral-500">Arutva opportunity</dt>
+                <dt className="text-xs font-medium text-neutral-500">Growth opportunity</dt>
                 <dd className="mt-0.5 text-neutral-700 dark:text-neutral-300">{o.opportunity}</dd>
               </div>
               <div>
@@ -45,8 +45,8 @@ export default function BdExplorerPage() {
                 <dd className="mt-0.5 font-medium text-brand">{o.potentialProduct}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-neutral-500">Why Arutva</dt>
-                <dd className="mt-0.5 text-neutral-700 dark:text-neutral-300">{o.whyArutva}</dd>
+                <dt className="text-xs font-medium text-neutral-500">Strategic fit</dt>
+                <dd className="mt-0.5 text-neutral-700 dark:text-neutral-300">{o.whyItFits}</dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-xs font-medium text-neutral-500">Suggested outreach</dt>

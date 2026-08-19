@@ -2,8 +2,8 @@ import { describe, it, expect } from "vitest";
 import { searchBdOpportunities, BD_OPPORTUNITIES } from "./bdData";
 
 describe("searchBdOpportunities", () => {
-  it("returns everything for a generic query with no useful terms", () => {
-    const results = searchBdOpportunities("find opportunities for Arutva in Indian fintech");
+  it("returns everything for a query with no useful terms (all stopwords)", () => {
+    const results = searchBdOpportunities("find opportunities for the indian fintech");
     expect(results).toHaveLength(BD_OPPORTUNITIES.length);
   });
 

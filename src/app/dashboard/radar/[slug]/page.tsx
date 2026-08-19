@@ -63,7 +63,7 @@ export default async function RadarDetailPage({ params }: { params: Promise<{ sl
           ["Target customer", opportunity.targetCustomer],
           ["Current alternatives", opportunity.currentAlternatives],
           ["Proposed product", opportunity.proposedProduct],
-          ["Why Arutva", opportunity.whyArutva],
+          ["Strategic fit", opportunity.whyItFits],
           ["AI opportunity", opportunity.aiOpportunity],
           ["Monetization", opportunity.monetization],
           ["Go-to-market", opportunity.goToMarket],
@@ -90,8 +90,7 @@ export default async function RadarDetailPage({ params }: { params: Promise<{ sl
       </div>
 
       <p className="mt-6 text-xs italic text-neutral-400">
-        Presented as independent research and a portfolio hypothesis — not a claim about Arutva&apos;s internal
-        strategy or roadmap.
+        Presented as independent research and a portfolio hypothesis — not a commitment to any product roadmap.
       </p>
     </div>
   );

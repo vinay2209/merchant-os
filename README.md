@@ -2,10 +2,9 @@
 
 **Turn merchant transaction data into decisions, opportunities, and actions.**
 
-> A portfolio prototype inspired by the merchant-network and payment
-> infrastructure model of [Pay1](https://pay1.in) and the AI-agent
-> positioning of Arutva Technologies — **not** an official Pay1 or Arutva
-> product, and not affiliated with or endorsed by either.
+> An independent prototype exploring an agentic intelligence layer for
+> distributed retail & fintech merchant networks. Every dataset in this repo
+> is synthetic or user-imported — see "Synthetic data disclaimer" below.
 
 ## Problem
 
@@ -55,7 +54,7 @@ traceable to a query you can read.
 |---|---|
 | **Agent Chat** | Analyst / Merchant Growth / Risk / Business Development agents over real data |
 | **Opportunity Engine** | Cross-sell, reactivation, upsell, credit, and partner opportunities, each with a stated reason |
-| **Arutva Opportunity Radar** | 6-factor scored product-opportunity hypotheses, each with a "Generate POC Plan" |
+| **Opportunity Radar** | 6-factor scored product-opportunity hypotheses, each with a "Generate POC Plan" |
 | **Payment Reconciliation** | Synthetic settlement generation + matching across 8 real-world mismatch cases |
 | **Risk & Anomaly Center** | Volume drops/spikes, failure-rate spikes, z-score transaction outliers, and an explainable churn score |
 | **Merchant 360** | Per-merchant trend, service mix, derived timeline, and an Action Center for at-risk merchants |
@@ -110,9 +109,9 @@ for architecture/implementation detail.
 
 The **Opportunity Radar** (`/dashboard/radar`) is this platform turned
 outward: the same detect → explain → recommend pattern applied to "where
-could an agentic-analytics company find its next product," scored
+could an agentic-analytics product find its next market," scored
 transparently and backed by a deterministic POC-plan generator. It's
-independent research and a portfolio hypothesis, not a claim about anyone's
+independent research and a portfolio hypothesis, not a commitment to any
 roadmap.
 
 ## Security
@@ -133,9 +132,9 @@ roadmap.
 ## Synthetic data disclaimer
 
 **Everything in this app is synthetic or user-imported.** There is no live
-connection to Pay1, Arutva, or any real payment provider. The bundled sample
-dataset, the Reset Demo Data generator, and the reconciliation settlement
-file are all generated locally. See the in-app "Demo Mode" banner.
+connection to any real payment provider or merchant network. The bundled
+sample dataset, the Reset Demo Data generator, and the reconciliation
+settlement file are all generated locally. See the in-app "Demo Mode" banner.
 
 ## Local setup
 

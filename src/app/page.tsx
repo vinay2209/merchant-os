@@ -87,8 +87,7 @@ export default function Home() {
       </main>
 
       <footer className="mt-auto px-6 py-6 text-center text-xs text-neutral-400">
-        MerchantOS — a portfolio prototype inspired by the merchant-network and
-        payment infrastructure model of Pay1. Not affiliated with or endorsed by Pay1.
+        MerchantOS — an independent prototype. All data shown is synthetic demo data.
       </footer>
     </div>
   );

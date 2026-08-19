@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "MerchantOS — Agentic Intelligence Platform",
   description:
-    "Agentic Intelligence Platform for Distributed Retail & Fintech Networks. A prototype inspired by the merchant-network and payment infrastructure model of Pay1.",
+    "Agentic Intelligence Platform for Distributed Retail & Fintech Networks. A prototype exploring an AI-agent layer over merchant transaction data, using synthetic demo data.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

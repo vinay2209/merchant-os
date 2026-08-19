@@ -9,13 +9,13 @@ export default function RadarPage() {
     <div>
       <div className="flex items-center gap-2">
         <Radar size={20} className="text-brand" />
-        <h1 className="text-xl font-semibold">Arutva Opportunity Radar</h1>
+        <h1 className="text-xl font-semibold">Opportunity Radar</h1>
       </div>
       <p className="mt-1 max-w-2xl text-sm text-neutral-500">
         A curated, transparently-scored set of product concepts this platform&apos;s own architecture suggests —
-        independent research and a portfolio hypothesis, not a claim that Arutva has committed to building any of
-        these. Score = 25% market need + 25% technical fit + 20% AI opportunity + 15% payment relevance + 10%
-        competitive gap + 5% implementation feasibility.
+        independent research and a portfolio hypothesis, not a commitment to build any of these. Score = 25%
+        market need + 25% technical fit + 20% AI opportunity + 15% payment relevance + 10% competitive gap + 5%
+        implementation feasibility.
       </p>
 
       <div className="mt-6 space-y-3">

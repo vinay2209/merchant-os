@@ -30,7 +30,7 @@ export default function ImportPage() {
     <div className="mx-auto max-w-3xl">
       <h1 className="text-xl font-semibold">Import merchant data</h1>
       <p className="mt-1 text-sm text-neutral-500">
-        No live Pay1 data connector here — this is a portfolio prototype. Bring your own
+        No live external data connector here — this is a portfolio prototype. Bring your own
         CSVs, or grab the bundled sample dataset below to see the platform live in under a
         minute.
       </p>

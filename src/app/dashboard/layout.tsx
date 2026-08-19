@@ -41,7 +41,7 @@ export default async function DashboardLayout({
       <div className="flex flex-1 flex-col">
         <div className="flex items-center justify-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300">
           <span className="rounded-full bg-amber-200 px-2 py-0.5 font-medium dark:bg-amber-900">Demo Mode</span>
-          This environment uses synthetic data and simulated payment events — no real merchant, transaction, or Pay1 data.
+          This environment uses synthetic data and simulated payment events — no real merchant or transaction data.
         </div>
         <header className="flex items-center justify-between border-b border-neutral-200 px-6 py-3 dark:border-neutral-800">
           <div className="flex items-center gap-2 sm:hidden">

@@ -1,7 +1,7 @@
-// The Arutva Opportunity Radar — a curated, scored set of product concepts
-// this platform's own architecture suggests, ranked by a transparent
-// 6-factor weighted score. This is independent research / a portfolio
-// hypothesis, not a claim that Arutva has committed to building any of it.
+// The Opportunity Radar — a curated, scored set of product concepts this
+// platform's own architecture suggests, ranked by a transparent 6-factor
+// weighted score. This is independent research and a portfolio hypothesis,
+// not a commitment to build any of it.
 
 export type RadarScores = {
   marketNeed: number; // 0-100
@@ -38,7 +38,7 @@ export type RadarOpportunity = {
   targetCustomer: string;
   currentAlternatives: string;
   proposedProduct: string;
-  whyArutva: string;
+  whyItFits: string;
   aiOpportunity: string;
   mvp: string[];
   technicalArchitecture: string[];
@@ -60,7 +60,7 @@ export const RADAR_OPPORTUNITIES: RadarOpportunity[] = [
     currentAlternatives: "Static BI dashboards (Metabase/Looker), spreadsheet exports, or a data analyst on request.",
     proposedProduct:
       "A chat interface, grounded in the company's own transaction database via deterministic query routing (no hallucination risk), that answers operational questions and drafts the follow-up action (a list, a campaign, a flagged case).",
-    whyArutva: "Directly matches Arutva's public positioning around AI-ready analytics and agentic systems — this is that positioning, productized.",
+    whyItFits: "Directly matches this platform's own positioning around AI-ready analytics and agentic systems — this is that positioning, productized.",
     aiOpportunity: "The 'AI' is in the agent orchestration and natural-language interface, not a black-box model — every answer is auditable back to a SQL query.",
     mvp: [
       "One agent (analyst) answering 5-10 canned question shapes over a real transaction table",
@@ -94,7 +94,7 @@ export const RADAR_OPPORTUNITIES: RadarOpportunity[] = [
     currentAlternatives: "Manual spreadsheet diffing, or expensive enterprise reconciliation suites built for banks, not mid-size fintechs.",
     proposedProduct:
       "A reconciliation engine that ingests both ledgers, classifies every mismatch into a known case type (missing, duplicate, amount drift, late settlement), and writes a plain-language explanation + recommended action for each — this platform's own reconciliation module, generalized.",
-    whyArutva: "A natural packaging of a component this platform already demonstrates end-to-end.",
+    whyItFits: "A natural packaging of a component this platform already demonstrates end-to-end.",
     aiOpportunity: "Rule-based classification today; a genuine opening for anomaly-pattern learning once enough historical mismatch/resolution pairs exist.",
     mvp: [
       "CSV/API ingestion of two ledgers",
@@ -128,7 +128,7 @@ export const RADAR_OPPORTUNITIES: RadarOpportunity[] = [
     currentAlternatives: "Reactive win-back campaigns triggered by inactivity alone, with no risk stratification.",
     proposedProduct:
       "A deterministic, explainable risk score (recency, trend, service concentration — as demonstrated in this platform) surfaced per merchant with the specific contributing factors, so a growth team knows why, not just who.",
-    whyArutva: "Demonstrates 'explainable AI' as a design principle, not a black box — a credible differentiator vs. generic churn-model vendors.",
+    whyItFits: "Demonstrates 'explainable AI' as a design principle, not a black box — a credible differentiator vs. generic churn-model vendors.",
     aiOpportunity: "A genuine opening to validate the deterministic score against real outcomes and layer in a trained classifier once labeled churn/retention data accumulates.",
     mvp: ["The 3-factor deterministic score from this platform", "A ranked at-risk list with factor breakdown", "A one-click campaign action from the risk view"],
     technicalArchitecture: ["Batch scoring job over the transaction warehouse", "A score + factor-breakdown API", "Merchant-profile UI surfacing the score"],
@@ -153,7 +153,7 @@ export const RADAR_OPPORTUNITIES: RadarOpportunity[] = [
     targetCustomer: "Mid-market fintech operations teams that have outgrown spreadsheets but can't justify enterprise suite pricing.",
     currentAlternatives: "A patchwork of point tools (a BI dashboard, a reconciliation spreadsheet, a separate risk tool).",
     proposedProduct: "A unifying agent layer (this platform's four-agent pattern) that spans reconciliation, risk, and growth data under one conversational interface.",
-    whyArutva: "The most ambitious packaging of everything this platform demonstrates — a genuine platform play, not a point feature.",
+    whyItFits: "The most ambitious packaging of everything this platform demonstrates — a genuine platform play, not a point feature.",
     aiOpportunity: "Multi-agent orchestration across domains is the interesting technical problem here, more than any single model.",
     mvp: ["The four agents already built in this platform, wired to a real customer's data", "A single chat surface routing across all four"],
     technicalArchitecture: ["Shared data warehouse", "Per-domain agent modules behind one router", "Unified chat UI"],
@@ -178,7 +178,7 @@ export const RADAR_OPPORTUNITIES: RadarOpportunity[] = [
     targetCustomer: "Growth/BD teams at merchant networks with more than one revenue-generating service to cross-sell.",
     currentAlternatives: "Ad hoc analyst-run queries, or no systematic cross-sell process at all.",
     proposedProduct: "The Opportunity Engine pattern in this platform (cross-sell/upsell/reactivation/credit/partner detection) plus one-click campaign drafting, packaged as a standalone growth tool.",
-    whyArutva: "A direct, low-risk extension of the platform's existing, already-working Opportunity Engine.",
+    whyItFits: "A direct, low-risk extension of the platform's existing, already-working Opportunity Engine.",
     aiOpportunity: "Today it's rule-based detection; the AI angle is in eventually ranking opportunities by predicted conversion likelihood.",
     mvp: ["The 5 opportunity types already built", "A campaign draft action per opportunity", "Basic before/after measurement"],
     technicalArchitecture: ["Rule engine over the transaction warehouse", "Opportunity + campaign tables", "A queue/worker to (in production) actually send campaigns"],
@@ -203,7 +203,7 @@ export const RADAR_OPPORTUNITIES: RadarOpportunity[] = [
     targetCustomer: "Engineering teams at early/growth-stage fintechs without a dedicated payments-infrastructure specialist.",
     currentAlternatives: "Rolling it themselves (inconsistently), or inheriting whatever a payment SDK happens to provide.",
     proposedProduct: "A drop-in idempotency-key + webhook-event-log layer (as demonstrated in this platform's developer tools) other teams could adopt rather than re-build.",
-    whyArutva: "The least AI-flavored of the six, but the most immediately shippable — useful for demonstrating fintech engineering rigor specifically.",
+    whyItFits: "The least AI-flavored of the six, but the most immediately shippable — useful for demonstrating fintech engineering rigor specifically.",
     aiOpportunity: "Minimal — this one is a reliability/engineering play, not an AI play, and is included for completeness rather than AI fit.",
     mvp: ["Idempotency-key middleware for a transaction-creation endpoint", "A webhook event log with replay-safety"],
     technicalArchitecture: ["A unique constraint on (account, idempotency_key)", "An events table with processing-status tracking"],

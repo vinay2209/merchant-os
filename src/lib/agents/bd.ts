@@ -10,11 +10,11 @@ export function bdResearch(query: string, ctx: AgentContext): AgentResult {
   results.forEach((r, i) => {
     lines.push(`${i + 1}. ${r.company} — ${r.industry}`);
     lines.push(`   Gap: ${r.gap}`);
-    lines.push(`   Arutva opportunity: ${r.opportunity}`);
+    lines.push(`   Growth opportunity: ${r.opportunity}`);
     lines.push(`   Potential product: ${r.potentialProduct}`);
     lines.push("");
   });
-  lines.push("See the BD Explorer page for the full table, including \"Why Arutva\" and suggested outreach for each.");
+  lines.push("See the BD Explorer page for the full table, including \"Strategic fit\" and suggested outreach for each.");
 
   return { agent: "bd", reply: lines.join("\n"), data: { results }, context: ctx };
 }

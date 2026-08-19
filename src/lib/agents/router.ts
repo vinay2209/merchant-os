@@ -46,7 +46,7 @@ export async function routeMessage(
     };
   }
 
-  if (/\barutva\b|business development|bd opportunit|fintech compan/i.test(message)) {
+  if (/business development|bd opportunit|fintech compan/i.test(message)) {
     return bd.bdResearch(message, ctx);
   }
 

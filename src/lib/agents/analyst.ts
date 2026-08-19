@@ -144,7 +144,7 @@ export async function genericOverview(sb: SupabaseClient, ctx: AgentContext): Pr
     `• ${A.fmtMoney(cur?.total_commission ?? 0)} in commission earned`,
     `• ${cur?.open_opportunities ?? 0} open opportunities and ${cur?.open_risk_alerts ?? 0} open risk alerts`,
     "",
-    'Try asking: "Why did merchant activity fall this month?", "Which states are performing best?", "Show me the top 20 merchants to contact", or "Find opportunities for Arutva in Indian fintech."',
+    'Try asking: "Why did merchant activity fall this month?", "Which states are performing best?", "Show me the top 20 merchants to contact", or "Research growth opportunities among Indian fintech companies."',
   ];
   return { agent: "analyst", reply: lines.join("\n"), data: { cur, prev }, context: ctx };
 }

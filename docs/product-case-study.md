@@ -1,8 +1,7 @@
 # From Merchant Network to Intelligent Network
 
-*A product case study for MerchantOS — a portfolio prototype. Presented as
-independent research and a design hypothesis, not a claim that Pay1 or
-Arutva requested, endorsed, or plans to build this.*
+*A product case study for MerchantOS — an independent portfolio prototype.
+Presented as original research and a design hypothesis.*
 
 ## 1. Problem
 
@@ -75,11 +74,11 @@ step.
 
 ## 8. Opportunity discovery
 
-The same detect → explain → recommend loop, pointed outward: the Arutva
-Opportunity Radar treats "what should an agentic-analytics company build
-next" as a data problem, scored on a transparent, weighted rubric rather
-than presented as an unranked idea list. A deterministic POC-plan generator
-turns any radar entry into a structured, buildable brief in one click.
+The same detect → explain → recommend loop, pointed outward: the Opportunity
+Radar treats "what should an agentic-analytics product build next" as a data
+problem, scored on a transparent, weighted rubric rather than presented as an
+unranked idea list. A deterministic POC-plan generator turns any radar entry
+into a structured, buildable brief in one click.
 
 ## 9. Technical architecture
 

@@ -25,7 +25,7 @@ const QUICK_PROMPTS = [
   "Show me the top 20 merchants to contact",
   "Any risk alerts?",
   "Show cross-sell and reactivation opportunities",
-  "Find opportunities for Arutva in Indian fintech",
+  "Research growth opportunities among Indian fintech companies",
 ];
 
 function AgentsPageInner() {
